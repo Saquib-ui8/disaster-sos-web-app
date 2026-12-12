@@ -12,15 +12,15 @@ const FAQS = [
   },
   {
     q: 'What happens after I send an SOS?',
-    a: 'Your alert appears in the live feed with an Active status. Responders can update the status to Responding when help is on the way, and Resolved once the situation is handled. You can also update or delete your own alert at any time.',
+    a: 'Your alert appears in the live feed with an Active status. Verified responders sign in with a passcode to update the status to Responding when help is on the way, and Resolved once the situation is handled.',
   },
   {
     q: 'How accurate is the GPS location?',
     a: 'When you tap the GPS button, your browser requests location permission and uses your device GPS to capture coordinates. Accuracy depends on your device and signal, but is typically within 10-50 meters.',
   },
   {
-    q: 'Can I delete an alert I submitted?',
-    a: 'Yes. Every alert card has a Delete button. Tap it and confirm to remove the alert from the shared feed permanently.',
+    q: 'Who can edit or remove alerts?',
+    a: 'Only verified responders with the responder passcode. Status changes and deletions are checked on the server, so the feed stays trustworthy even though anyone can view it or send an alert.',
   },
   {
     q: 'Should I still call emergency services?',
@@ -34,11 +34,8 @@ export default function FAQ() {
   return (
     <section className="mb-12">
       <div className="mb-6">
-        <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
           Frequently Asked Questions
-        </span>
-        <h2 className="mt-1 text-2xl font-bold tracking-tight">
-          Everything you need to know
         </h2>
       </div>
 
@@ -48,14 +45,14 @@ export default function FAQ() {
           return (
             <div
               key={i}
-              className="section-shell overflow-hidden fade-in"
+              className="card overflow-hidden fade-in"
               style={{ animationDelay: `${i * 50}ms` }}
             >
               <button
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-white/[0.03] transition"
+                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50 transition"
               >
-                <span className="text-sm font-semibold text-white">{faq.q}</span>
+                <span className="text-sm font-semibold text-slate-900">{faq.q}</span>
                 <ChevronDown
                   className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
                     isOpen ? 'rotate-180' : ''
@@ -70,7 +67,7 @@ export default function FAQ() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-4 text-sm text-slate-400 leading-relaxed">
+                  <p className="px-5 pb-4 text-sm text-slate-600 leading-relaxed">
                     {faq.a}
                   </p>
                 </div>

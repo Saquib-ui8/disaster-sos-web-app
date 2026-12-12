@@ -125,31 +125,28 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm p-0 sm:items-center sm:p-4 fade-in"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 sm:items-center sm:p-4 fade-in"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto scrollbar-thin bg-[#0a1f26] border border-white/10 rounded-t-2xl sm:rounded-2xl shadow-2xl scale-in"
+        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl shadow-2xl scale-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 bg-[#0a1f26]/95 backdrop-blur border-b border-white/10">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 bg-white/95 backdrop-blur border-b border-slate-200">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/15 border border-teal-500/30">
-              <span className="relative flex h-3 w-3">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-teal-500 blink" />
-                <span className="relative inline-flex h-3 w-3 rounded-full bg-teal-500" />
-              </span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 border border-red-200">
+              <Siren className="h-5 w-5 text-red-600" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white">Send SOS Alert</h2>
-              <p className="text-xs text-slate-400">
+              <h2 className="text-lg font-bold text-slate-900">Send SOS Alert</h2>
+              <p className="text-xs text-slate-500">
                 Your alert will be visible to responders instantly.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 hover:text-white hover:bg-white/10 transition"
+            className="rounded-lg p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
@@ -158,7 +155,7 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
 
         <form onSubmit={handleSubmit} className="px-5 py-5 space-y-5">
           <div>
-            <label className="block text-sm font-semibold text-slate-300 mb-2">
+            <label className="block text-sm font-semibold text-slate-700 mb-2">
               Emergency Type
             </label>
             <div className="grid grid-cols-5 gap-2">
@@ -172,8 +169,8 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
                     onClick={() => setEmergencyType(t.value)}
                     className={`flex flex-col items-center gap-1.5 rounded-xl border p-2.5 transition-all ${
                       selected
-                        ? `border-white/30 bg-white/10 ring-2 ${t.ring} scale-[1.03]`
-                        : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'
+                        ? `border-slate-400 bg-slate-50 ring-2 ${t.ring} scale-[1.03]`
+                        : 'border-slate-200 bg-white hover:bg-slate-50'
                     }`}
                   >
                     <Icon
@@ -182,7 +179,7 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
                     />
                     <span
                       className={`text-[11px] font-medium ${
-                        selected ? 'text-white' : 'text-slate-400'
+                        selected ? 'text-slate-900' : 'text-slate-500'
                       }`}
                     >
                       {t.label}
@@ -218,17 +215,17 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
               <button
                 type="button"
                 onClick={() => setPeopleCount((n) => Math.max(1, n - 1))}
-                className="h-10 w-10 shrink-0 rounded-lg bg-white/5 border border-white/10 text-white text-lg font-bold hover:bg-white/10 transition"
+                className="h-10 w-10 shrink-0 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-lg font-bold hover:bg-slate-100 transition"
               >
                 −
               </button>
-              <div className="flex-1 text-center text-xl font-bold text-white tabular-nums">
+              <div className="flex-1 text-center text-xl font-bold text-slate-900 tabular-nums">
                 {peopleCount}
               </div>
               <button
                 type="button"
                 onClick={() => setPeopleCount((n) => Math.min(999, n + 1))}
-                className="h-10 w-10 shrink-0 rounded-lg bg-white/5 border border-white/10 text-white text-lg font-bold hover:bg-white/10 transition"
+                className="h-10 w-10 shrink-0 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-lg font-bold hover:bg-slate-100 transition"
               >
                 +
               </button>
@@ -247,7 +244,7 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
                 type="button"
                 onClick={useGps}
                 disabled={geoLoading}
-                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-sky-500/15 border border-sky-500/30 px-3 text-sm font-medium text-sky-300 hover:bg-sky-500/25 transition disabled:opacity-50"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-blue-50 border border-blue-200 px-3 text-sm font-medium text-blue-700 hover:bg-blue-100 transition disabled:opacity-50"
               >
                 {geoLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -258,14 +255,14 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
               </button>
             </div>
             {lat !== null && (
-              <p className="mt-1.5 text-xs text-sky-400/80">
+              <p className="mt-1.5 text-xs text-blue-700">
                 GPS captured: {lat.toFixed(4)}, {lng?.toFixed(4)}
               </p>
             )}
           </Field>
 
           <div>
-            <label className="block text-sm font-semibold text-slate-300 mb-2">
+            <label className="block text-sm font-semibold text-slate-700 mb-2">
               Description
             </label>
             <textarea
@@ -278,7 +275,7 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
           </div>
 
           {error && (
-            <div className="rounded-lg bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-300">
+            <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
               {error}
             </div>
           )}
@@ -287,14 +284,14 @@ export default function SosForm({ open, onClose, onSubmitted }: Props) {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-300 hover:bg-white/10 transition"
+              className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="flex-[2] inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-teal-500 to-cyan-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-teal-500/30 hover:from-teal-400 hover:to-cyan-500 transition disabled:opacity-60"
+              className="flex-[2] inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-red-700 transition disabled:opacity-60"
             >
               {submitting ? (
                 <>
@@ -324,8 +321,8 @@ function Field({
 }) {
   return (
     <div>
-      <label className="flex items-center gap-1.5 text-sm font-semibold text-slate-300 mb-2">
-        <span className="text-slate-500">{icon}</span>
+      <label className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 mb-2">
+        <span className="text-slate-400">{icon}</span>
         {label}
       </label>
       {children}

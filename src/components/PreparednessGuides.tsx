@@ -4,9 +4,10 @@ const GUIDES = [
   {
     icon: Waves,
     type: 'Flood',
-    color: 'text-blue-300',
-    bg: 'bg-blue-500/15',
-    border: 'border-blue-500/25',
+    color: 'text-blue-600',
+    bg: 'bg-blue-50',
+    border: 'border-blue-200',
+    dot: 'bg-blue-500',
     tips: [
       'Move to higher ground immediately',
       'Avoid walking or driving through flood waters',
@@ -17,9 +18,10 @@ const GUIDES = [
   {
     icon: Flame,
     type: 'Fire',
-    color: 'text-orange-300',
-    bg: 'bg-orange-500/15',
-    border: 'border-orange-500/25',
+    color: 'text-orange-600',
+    bg: 'bg-orange-50',
+    border: 'border-orange-200',
+    dot: 'bg-orange-500',
     tips: [
       'Call emergency services before attempting to fight large fires',
       'Stay low to avoid smoke inhalation',
@@ -30,9 +32,10 @@ const GUIDES = [
   {
     icon: Construction,
     type: 'Earthquake / Trapped',
-    color: 'text-yellow-300',
-    bg: 'bg-yellow-500/15',
-    border: 'border-yellow-500/25',
+    color: 'text-yellow-600',
+    bg: 'bg-yellow-50',
+    border: 'border-yellow-200',
+    dot: 'bg-yellow-500',
     tips: [
       'Drop, Cover, and Hold On during shaking',
       'Stay away from windows and exterior walls',
@@ -43,9 +46,10 @@ const GUIDES = [
   {
     icon: HeartPulse,
     type: 'Medical',
-    color: 'text-rose-300',
-    bg: 'bg-rose-500/15',
-    border: 'border-rose-500/25',
+    color: 'text-red-600',
+    bg: 'bg-red-50',
+    border: 'border-red-200',
+    dot: 'bg-red-500',
     tips: [
       'Know basic first aid and CPR',
       'Keep essential medications in a go-bag',
@@ -56,9 +60,10 @@ const GUIDES = [
   {
     icon: CircleAlert,
     type: 'General Emergency',
-    color: 'text-violet-300',
-    bg: 'bg-violet-500/15',
-    border: 'border-violet-500/25',
+    color: 'text-violet-600',
+    bg: 'bg-violet-50',
+    border: 'border-violet-200',
+    dot: 'bg-violet-500',
     tips: [
       'Build a 72-hour emergency kit',
       'Establish a family communication plan',
@@ -70,15 +75,12 @@ const GUIDES = [
 
 export default function PreparednessGuides() {
   return (
-    <section className="mb-12">
+    <section className="mb-12" id="preparedness">
       <div className="mb-6">
-        <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
-          Preparedness Guides
-        </span>
-        <h2 className="mt-1 text-2xl font-bold tracking-tight">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
           Know what to do before disaster strikes
         </h2>
-        <p className="mt-1.5 text-sm text-slate-400 max-w-2xl">
+        <p className="mt-1.5 text-sm text-slate-600 max-w-2xl">
           Actionable safety guidance for each type of emergency. Review these
           before you need them.
         </p>
@@ -90,7 +92,7 @@ export default function PreparednessGuides() {
           return (
             <div
               key={guide.type}
-              className={`section-shell p-5 hover:border-white/20 transition-all hover:-translate-y-1 fade-in ${
+              className={`card p-5 hover:shadow-md transition-shadow fade-in ${
                 i === GUIDES.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
               }`}
               style={{ animationDelay: `${i * 60}ms` }}
@@ -101,20 +103,15 @@ export default function PreparednessGuides() {
                 >
                   <Icon className={`h-5 w-5 ${guide.color}`} />
                 </div>
-                <h3 className="font-bold text-white">{guide.type}</h3>
+                <h3 className="font-bold text-slate-900">{guide.type}</h3>
               </div>
               <ul className="space-y-2.5">
                 {guide.tips.map((tip) => (
                   <li
                     key={tip}
-                    className="flex items-start gap-2.5 text-sm text-slate-300"
+                    className="flex items-start gap-2.5 text-sm text-slate-700"
                   >
-                    <span
-                      className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${guide.bg.replace(
-                        '/15',
-                        ''
-                      )} ${guide.color.replace('text', 'bg')}`}
-                    />
+                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${guide.dot}`} />
                     {tip}
                   </li>
                 ))}

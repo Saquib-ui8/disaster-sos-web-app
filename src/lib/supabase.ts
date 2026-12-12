@@ -22,6 +22,7 @@ export interface SosAlert {
   longitude: number | null;
   description: string;
   status: AlertStatus;
+  responder_notes: string | null;
   created_at: string;
   updated_at: string;
 }
