@@ -19,6 +19,7 @@ import {
   X,
   Loader2,
 } from 'lucide-react';
+import { useState } from 'react';
 import type { SosAlert, AlertStatus } from '@/lib/supabase';
 import { timeAgo } from '@/lib/utils';
 import { adminSetStatus, adminDeleteAlert } from '@/lib/adminActions';
